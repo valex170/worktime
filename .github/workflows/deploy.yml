@@ -22,16 +22,16 @@ jobs:
           node-version: 20
 
       - name: Install dependencies
-        working-directory: front
+        working-directory: frontend
         run: npm install
 
-      - name: Build React
-        working-directory: front
+      - name: Build
+        working-directory: frontend
         run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: front/dist
+          path: frontend/dist
 
   deploy:
     needs: build
